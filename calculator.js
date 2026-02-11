@@ -52,4 +52,67 @@ for (let i = 0; i < btnVals.length; i++) {
     btn.style.backgroundColor = "#D4D4D2";
     btn.style.color = "#1C1C1C";
   }
+
+  //proccess button clicks
+  btn.addEventListener("click", function () {
+    if (rightSymbols.includes(val)) {
+      if (val == "=") {
+        if (A != null) {
+          B = display.val;
+          let numA = Number(A);
+          let numB = Number(B);
+
+          if (operator == "÷") {
+            display.val = numA / numB;
+          } else if (operator == "×") {
+            display.val = numA * numB;
+          } else if (operator == "-") {
+            display.val = numA - numB;
+          } else if (operator == "+") {
+            display.val = numA + numB;
+          }
+          clearAll();
+        }
+      } else {
+        operator = val; //- + x ÷
+        A = display.val;
+        display.val = "";
+      }
+    } else if (topSymbols.includes(val)) {
+      //AC +/- %
+      if (val == "AC") {
+        clearAll();
+        display.val = "";
+      } else if (val == "+/-") {
+        if (display.val != "" && display.val != "0") {
+          if (display.val[0] == "-") {
+            //remove -
+            display.val = display.val.slice(1);
+          } else {
+            //add -
+            display.val = "-" + display.val;
+          }
+        }
+      } else if (val == "%") {
+        display.val = Number(display.val) / 100;
+      }
+    } else {
+      //digits or .
+      if (val == ".") {
+        //don't add multiple decimal places
+        if (display.val != "" && !display.val.includes(val)) {
+          display.val += val;
+        }
+      }
+      //not a dor, number instead
+      else if (display.val == "0") {
+        display.val = val;
+      } else {
+        display.val += val;
+      }
+    }
+  });
+
+  //add button to calculator
+  document.getElementById("buttons").appendChild(btn);
 }
