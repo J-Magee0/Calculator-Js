@@ -58,57 +58,57 @@ for (let i = 0; i < btnVals.length; i++) {
     if (rightSymbols.includes(val)) {
       if (val == "=") {
         if (A != null) {
-          B = display.val;
+          B = display.value;
           let numA = Number(A);
           let numB = Number(B);
 
           if (operator == "÷") {
-            display.val = numA / numB;
+            display.value = numA / numB;
           } else if (operator == "×") {
-            display.val = numA * numB;
+            display.value = numA * numB;
           } else if (operator == "-") {
-            display.val = numA - numB;
+            display.value = numA - numB;
           } else if (operator == "+") {
-            display.val = numA + numB;
+            display.value = numA + numB;
           }
           clearAll();
         }
       } else {
         operator = val; //- + x ÷
-        A = display.val;
-        display.val = "";
+        A = display.value;
+        display.value = "";
       }
     } else if (topSymbols.includes(val)) {
       //AC +/- %
       if (val == "AC") {
         clearAll();
-        display.val = "";
+        display.value = "";
       } else if (val == "+/-") {
-        if (display.val != "" && display.val != "0") {
-          if (display.val[0] == "-") {
+        if (display.value != "" && display.value != "0") {
+          if (display.value[0] == "-") {
             //remove -
-            display.val = display.val.slice(1);
+            display.value = display.value.slice(1);
           } else {
             //add -
-            display.val = "-" + display.val;
+            display.value = "-" + display.value;
           }
         }
       } else if (val == "%") {
-        display.val = Number(display.val) / 100;
+        display.value = Number(display.value) / 100;
       }
     } else {
       //digits or .
       if (val == ".") {
         //don't add multiple decimal places
-        if (display.val != "" && !display.val.includes(val)) {
-          display.val += val;
+        if (display.value != "" && !display.value.includes(val)) {
+          display.value += val;
         }
       }
       //not a dor, number instead
-      else if (display.val == "0") {
-        display.val = val;
+      else if (display.value == "0") {
+        display.value = val;
       } else {
-        display.val += val;
+        display.value += val;
       }
     }
   });
